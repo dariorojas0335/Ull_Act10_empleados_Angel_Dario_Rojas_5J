@@ -1,0 +1,118 @@
+{% extends "empleados/base.html" %}
+
+{% block body %}
+<h3 class="mt-4">All Employees</h3>
+        <div class="row">
+            <div class="col-12">
+              {% if empleados %}
+              <div class="card bg-light ms-4 me-4 mb-4">
+                    <div class="card-header">
+                      <i class="fa-solid fa-list fa-lg"></i> Employees Records
+                    </div>
+                        <div class="card-body">
+                            <p class="card-text">
+                              <div class="table-responsive">
+                                <table class="table table-hover">
+                                  <thead>
+                                  <tr>
+                                    <th scope="col">id</th>
+                                    <th scope="col">Nombre</th>
+                                    <th scope="col">Apellido paterno</th>
+                                    <th scope="col">Apellido materno</th>
+                                    <th scope="col">Dirección</th>
+                                    <th scope="col">Correo</th>
+                                    <th scope="col">Puesto</th>
+                                    <th>Actions</th>
+                                  </tr>
+                                  </thead>
+                                  <tbody>
+                                    {% for empleado in empleados %}
+                                    <tr>
+                                      <td>{{empleado.id}}</td>
+                                      <td>{{empleado.nombre}}</td>
+                                      <td>{{empleado.ap_p}}</td>
+                                      <td>{{empleado.ap_m}}</td>
+                                      <td>{{empleado.direccion}}</td>
+                                      <td>{{empleado.correo}}</td>
+                                      <td>{{empleado.puesto}}</td>
+                                      <td>
+                                        <button type="button" class="btn btn-success me-1" data-bs-toggle="modal" data-bs-target="#myModal{{empleado.id}}">
+                                          <i class="fa-solid fa-circle-info fa-lg"></i>
+                                        </button>
+
+                                         <!--Modal view_empleado-->
+                                        <div class="modal fade" id="myModal{{empleado.id}}" tabindex="-1" aria-labelledby="myModalLabel{{empleado.id}}" aria-hidden="true">
+                                          <div class="modal-dialog modal-dialog-centered" role="document">
+                                             <div class="modal-content">
+                                               <div class="modal-header">
+                                                 <h5 class="modal-title">
+                                                   Empleado: {{empleado.nombre}} {{empleado.ap_p}} {{empleado.ap_m}}
+                                                 </h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                               </div>
+                                              <div class="modal-body">
+                                                <ul class="list-unstyled">
+                                                  <li>Numero de Empleado : <strong>{{empleado.id}}</strong></li>
+                                                  <li>Nombre del Empleado : <strong>{{empleado.nombre}}</strong></li>
+                                                  <li>Apellido paterno del Empleado : <strong>{{empleado.ap_p}}</strong></li>
+                                                  <li>Apellido materno del Empleado : <strong>{{empleado.ap_m}}</strong></li>
+                                                  <li>Dirección del Empleado : <strong>{{empleado.direccion}}</strong></li>
+                                                  <li>Correo del Empleado : <strong>{{empleado.correo}}</strong></li>
+                                                  <li>Puesto del Empleado : <strong>{{empleado.puesto}}</strong></li>
+
+                                                </ul>
+                                              </div>
+                                              <div class="modal-footer">
+                                                
+                                                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                        <a class="btn btn-warning me-1" href="{% url 'edit' empleado.id %}"><i class="fa-solid fa-pen-to-square fa-lg"></i></a>
+                                        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#delete{{empleado.id}}">
+                                          <i class="fa-solid fa-trash fa-lg"></i>
+                                        </button>
+
+                                        <!--Modal - Delete Eployer-->
+                                        <div class="modal fade" id="delete{{empleado.id}}" tabindex="-1" aria-labelledby="myModalLabel{{empleado.id}}" aria-hidden="true">
+                                          <div class="modal-dialog modal-dialog-centered" role="document">
+                                             <div class="modal-content">
+                                               <div class="modal-header">
+                                                 <h5 class="modal-title">
+                                                   Empleado: {{empleado.nombre}} {{empleado.ap_p}} {{empleado.ap_m}}
+                                                 </h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                               </div>
+                                              <div class="modal-body">
+                                                <p>Are you sure you want to delete the employer?</p>
+                                              </div>
+                                              <div class="modal-footer">
+                                                <form action="{% url 'delete' empleado.id %}" method="POST">
+                                                  {% csrf_token %}
+                                                  
+                                                  <input type="Submit" class="btn btn-primary" value="Delete">
+                                                </form>
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </td>
+                                    </tr>
+                                    {% endfor %}
+                                  </tbody>
+                              </table>
+                            </div>
+                          </p>
+                      </div>
+              </div>
+              {% else %}
+              <h5 class="alert alert-primary ms-4 me-4">No Employees Records</h5>
+              {% endif %}
+                
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
